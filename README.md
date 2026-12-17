@@ -81,8 +81,6 @@ Things I found when I tried it:
 
 ## Folder layout
 
-## Project Structure
-
 ```
 StockTill/
 │
