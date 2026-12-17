@@ -38,7 +38,17 @@ Group project: developed by Group I as part of the StockTill Supermarket Managem
   money- and security-relevant actions (admin-only)
 
 
-## Built with
+## Tech stack
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/icons/python.svg" width="36" height="36" alt=""><br>Python</td>
+    <td align="center"><img src="docs/icons/django.svg" width="36" height="36" alt=""><br>Django</td>
+    <td align="center"><img src="docs/icons/postgresql.svg" width="36" height="36" alt=""><br>PostgreSQL</td>
+    <td align="center"><img src="docs/icons/react.svg" width="36" height="36" alt=""><br>React</td>
+    <td align="center"><img src="docs/icons/typescript.svg" width="36" height="36" alt=""><br>TypeScript</td>
+  </tr>
+</table>
 
 - Backend: Python 3.12, Django, Django REST Framework, PostgreSQL 16
 - Frontend: React 18, TypeScript, Vite, Tailwind CSS, TanStack Query, axios, Recharts
@@ -127,7 +137,7 @@ I did not get these to run, because the backend image did not build. See "Qualit
 ## Known limits
 
 - The Docker problems listed under How to run it.
-- The backend has a `payments` module for mobile money (MTN MoMo and Airtel Money). The notes below were written before it and do not describe it, and I did not test it.
+- Mobile money payments (MTN MoMo and Airtel Money) are not finished. The `payments` module holds the work so far.
 
 ## Credits
 
