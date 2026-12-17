@@ -1,13 +1,12 @@
 # StockTill
 
-Browser-based Point of Sale and inventory management system for retail shops. StockTill is a
-**modular-monolith** backend (Python 3.12, Django, Django REST Framework) and a **React/TypeScript**
-single-page app, built with **Domain-Driven Design**, **Clean Architecture** and **Test-Driven
-Development** as first-class engineering disciplines. They are not decoration around a framework.
+StockTill is a browser-based point of sale and inventory system for a shop. It has a Django backend and a React and TypeScript front end.
 
-## Features
+Group project: developed by Group I as part of the StockTill Supermarket Management System project for the Requirements Engineering course.
 
-- **POS**. Fast cashier interface with an on-screen catalogue grid (every available product as a
+## What it does
+
+- **POS**. Cashier interface with an on-screen catalogue grid (every available product as a
   tappable tile, category-filtered, showing remaining stock and disabling sold-out items) so nothing
   has to be memorised, plus product search, cart, per-line discounts, split payments, cash
   tendered/change, and a printable receipt (store details, each line's name, quantity and unit price,
@@ -38,19 +37,29 @@ Development** as first-class engineering disciplines. They are not decoration ar
 - **Audit Log**. An immutable record of who did what and when, with before/after values for
   money- and security-relevant actions (admin-only)
 
-## Tech Stack
 
-**Backend:** Python 3.12, Django, Django REST Framework, PostgreSQL 16
+## Tech stack
 
-**Frontend:** React 18, TypeScript, Vite, Tailwind CSS, TanStack Query, axios, Recharts
+<table>
+  <tr>
+    <td align="center"><img src="docs/icons/python.svg" width="36" height="36" alt=""><br>Python</td>
+    <td align="center"><img src="docs/icons/django.svg" width="36" height="36" alt=""><br>Django</td>
+    <td align="center"><img src="docs/icons/postgresql.svg" width="36" height="36" alt=""><br>PostgreSQL</td>
+    <td align="center"><img src="docs/icons/react.svg" width="36" height="36" alt=""><br>React</td>
+    <td align="center"><img src="docs/icons/typescript.svg" width="36" height="36" alt=""><br>TypeScript</td>
+  </tr>
+</table>
 
-**Testing:** pytest, pytest-django, factory\_boy, hypothesis, Vitest, Playwright
+- Backend: Python 3.12, Django, Django REST Framework, PostgreSQL 16
+- Frontend: React 18, TypeScript, Vite, Tailwind CSS, TanStack Query, axios, Recharts
+- Testing: pytest, pytest-django, factory_boy, hypothesis, Vitest, Playwright
+- Checks: ruff, mypy, import-linter
+- Docker, Docker Compose, Gunicorn, WhiteNoise, Sentry
+- Deployed with Render (API, see `render.yaml`) and Vercel (front end)
 
-**Quality:** ruff (lint/format), mypy (strict), architecture tests, one `make` target
+## How to run it
 
-**Infrastructure:** Docker, Docker Compose, Gunicorn, WhiteNoise, Sentry
-
-## Quick Start
+The project is meant to run with Docker Compose:
 
 ```bash
 docker compose up -d --build
@@ -62,7 +71,15 @@ docker compose up -d --build
 | Backend API | http://localhost:8000 |
 | API Docs (Swagger) | http://localhost:8000/api/docs/ |
 
-## Project Structure
+Things I found when I tried it:
+
+- The backend image did not build for me. `pip install -e .` in `backend/Dockerfile` stops with "package directory 'config' does not exist", because only `pyproject.toml` is copied before it runs. I did not change the Dockerfile.
+- Compose starts Gunicorn only. It does not run migrations or create a user. The Render setup runs `python manage.py migrate` and `python manage.py seed_admin` first. `seed_admin` creates an admin from the `DJANGO_SUPERUSER_EMAIL` (default admin@stocktill.com) and `DJANGO_SUPERUSER_PASSWORD` environment variables.
+- Port 5432 must be free, because the database container publishes it.
+
+`.env.example` lists the settings, including the keys for the MTN MoMo and Airtel Money sandboxes.
+
+## Folder layout
 
 ```
 StockTill/
@@ -105,14 +122,24 @@ StockTill/
 ├─ render.yaml                                     Render blueprint                               
 ```
 
-## Development
+## Tests and checks
 
 ```bash
-make up          # Start all services
-make test        # Run backend and frontend tests
-make lint        # Lint backend
-make typecheck   # Type check both sides
+make test        # backend pytest and frontend vitest, through Docker
+make lint        # ruff on the backend
+make typecheck   # mypy and tsc
 ```
+
+I did not get these to run, because the backend image did not build. See "Quality and testing" below for what is in the repository.
+
+## Known limits
+
+- The Docker problems listed under How to run it.
+- Mobile money payments (MTN MoMo and Airtel Money) are not finished. The `payments` module holds the work so far.
+
+## Credits
+
+Group I, for the Requirements Engineering course. There is no licence file in the repository.
 
 ---
 
@@ -256,8 +283,8 @@ business rules end up validated only through the slowest, most fragile tests.
   unit tests intentionally ignore.
 
 This split mirrors Clean Architecture: the domain is proven in isolation, the wiring is proven at the
-edges. The current suite is **476 backend tests** and **126 frontend unit tests**, plus Playwright
-end-to-end scenarios; deepening each context's domain suite is the top item on the roadmap.
+edges. The repository has 424 backend test functions and 126 frontend unit tests, plus Playwright
+end-to-end specs. I counted them in the files and did not run them for this README.
 
 ## 4. Why this is more than "just Django"
 
@@ -512,7 +539,3 @@ docker compose run --rm backend python manage.py migrate
 ./deploy/backup.sh              # pg_dump
 ./deploy/restore.sh <file.sql>  # restore
 ```
-
-# License
-
-Developed by Group I as part of the StockTill Supermarket Management System project for the Requirements Engineering course.
