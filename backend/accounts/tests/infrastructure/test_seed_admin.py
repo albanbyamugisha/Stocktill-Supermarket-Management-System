@@ -4,7 +4,7 @@ from django.core.management import call_command
 from accounts.infrastructure.models import UserModel
 
 SUPERUSER_EMAIL = "root@stocktill.com"
-SUPERUSER_PASSWORD = "Anthony@2026.#"
+SUPERUSER_PASSWORD = "example-Passw0rd-for-tests"
 
 
 @pytest.mark.django_db

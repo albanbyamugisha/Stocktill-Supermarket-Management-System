@@ -28,7 +28,7 @@ services:
       - key: DJANGO_SUPERUSER_EMAIL
         value: admin@stocktill.com
       - key: DJANGO_SUPERUSER_PASSWORD
-        value: "Anthony@2026.#"
+        sync: false # Set this in the Render dashboard. Never write it here.
 
 databases:
   - name: stocktill-db
